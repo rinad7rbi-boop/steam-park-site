@@ -195,11 +195,11 @@
       guestKicker:"LEAVE A LITTLE SPARK",guestTitle:"جدار رسائل الزوار",guestSub:"كلمة منك قد تلهم مخترعًا صغيرًا!",
       guestFormTitle:"💌 اترك لنا رسالة",guestFormSub:"شاركنا رأيك أو اكتب كلمة تشجيع للطلاب.",nameLabel:"اسمك (اختياري)",namePlaceholder:"زائر",
       messageLabel:"رسالتك",messagePlaceholder:"مشروعكم كان رائعًا!",sendNote:"إرسال الرسالة ✨",wallTitle:"💬 رسائل ملهمة",
-      wallHint:"تظهر الرسائل بعد مراجعتها واعتمادها.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
+      wallHint:"تظهر رسالتك مباشرة بعد الإرسال.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
       grade:"الصف",vote:"صوّت لهذا المشروع",votes:"صوت",noVotes:"لا توجد أصوات بعد",noNotes:"لا توجد رسائل معتمدة بعد.",
       voteSuccess:"تم تسجيل صوتك بنجاح! شكرًا لمشاركتك 💚",alreadyVoted:"يبدو أنك صوّتت بالفعل من هذا المتصفح.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",
       chooseError:"اختر مشروعًا أولًا.",authError:"تعذر تهيئة جلسة التصويت. تأكد من تفعيل الدخول المجهول في إعدادات Supabase.",
-      noteSuccess:"وصلتنا رسالتك! ستظهر بعد مراجعتها 💌",noteError:"تعذر إرسال الرسالة. حاول مرة أخرى.",loadingError:"تعذر تحميل البيانات حاليًا.",
+      noteSuccess:"وصلتنا رسالتك وظهرت على الجدار مباشرة! 💌",noteError:"تعذر إرسال الرسالة. حاول مرة أخرى.",loadingError:"تعذر تحميل البيانات حاليًا.",
       rank:"المركز",liked:"أُضيف إلى مفضلتك 💛",popped:"✨"
     },
     en:{
@@ -214,12 +214,12 @@
       guestKicker:"LEAVE A LITTLE SPARK",guestTitle:"Visitor message wall",guestSub:"Your words might inspire a young inventor!",
       guestFormTitle:"💌 Leave us a message",guestFormSub:"Share your thoughts or leave an encouraging note for the students.",nameLabel:"Your name (optional)",namePlaceholder:"Guest",
       messageLabel:"Your message",messagePlaceholder:"Your project was amazing!",sendNote:"SEND MESSAGE ✨",wallTitle:"💬 Inspiring messages",
-      wallHint:"Messages appear after they have been reviewed and approved.",loading:"Loading...",footerTag:"Where science meets imagination and fun.",footerMade:"Made with passion and creativity",
+      wallHint:"Your message appears as soon as you submit it.",loading:"Loading...",footerTag:"Where science meets imagination and fun.",footerMade:"Made with passion and creativity",
       grade:"Grade",vote:"Vote for this project",votes:"votes",noVotes:"No votes yet",noNotes:"No approved messages yet.",
       voteSuccess:"Your vote has been recorded. Thanks for joining us! 💚",alreadyVoted:"It looks like you have already voted from this browser.",
       voteError:"We couldn't record your vote. Please try again.",chooseError:"Please choose a project first.",
       authError:"We couldn't start a voting session. Please enable anonymous sign-ins in Supabase settings.",
-      noteSuccess:"Your message has been received! It will appear after review 💌",noteError:"We couldn't send your message. Please try again.",
+      noteSuccess:"Your message is live on the wall. Thank you! 💌",noteError:"We couldn't send your message. Please try again.",
       loadingError:"Data could not be loaded right now.",rank:"Place",liked:"Added to your favourites 💛",popped:"✨"
     }
   };
@@ -373,7 +373,7 @@
     e.preventDefault();const status=$("guestMessageStatus"),name=$("guestName").value.trim(),message=$("guestMessage").value.trim();
     if(message.length<2)return;
     const btn=$("guestForm").querySelector(".submit-note");btn.classList.add("loading");status.textContent="";
-    const {error}=await supabase.from("guest_notes").insert({display_name:name|| (lang==="ar"?"زائر":"Guest"),message,approved:false});
+    const {error}=await supabase.from("guest_notes").insert({display_name:name|| (lang==="ar"?"زائر":"Guest"),message,approved:true});
     if(error){console.error(error);status.textContent=tr("noteError")}else{$("guestForm").reset();$("charCount").textContent="0";status.textContent=tr("noteSuccess");confetti(innerWidth/2,innerHeight*.6,60)}
     btn.classList.remove("loading");
   }
