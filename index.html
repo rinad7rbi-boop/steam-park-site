@@ -6,29 +6,65 @@
   <meta name="theme-color" content="#123f38">
   <meta name="description" content="STEAM PARK — عالم من الأفكار والمرح">
   <title>STEAM PARK | عالم من الأفكار والمرح</title>
+  <link rel="icon" href="posters/automind.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--forest:#123f38;--forest2:#1d5c50;--mint:#dff3e8;--cream:#fffaf0;--ink:#193b35;--muted:#6f8178;--yellow:#ffd45c;--coral:#ef7462;--teal:#43a99b;--blue:#83b9dc;--line:#e7e9df;--white:#fff;--shadow:0 18px 50px #153d3217}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-    .topbar{position:sticky;top:0;z-index:20;background:#fffdf5eF;backdrop-filter:blur(14px);border-bottom:1px solid #e9eadf}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest);font:800 25px "Baloo 2",sans-serif;letter-spacing:.5px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:24px;box-shadow:inset 0 -4px #eebd36}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{color:#45665d;text-decoration:none;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--coral)}.nav-actions{display:flex;gap:9px;align-items:center}.lang,.menu-btn{border:1px solid var(--line);background:white;border-radius:99px;padding:9px 14px;color:var(--forest);font-weight:700}.menu-btn{display:none}
-    .hero{position:relative;overflow:hidden;background:var(--forest);color:white;padding:72px 0 68px;isolation:isolate}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1}.hero:before{width:460px;height:460px;background:#ffffff0b;inset-inline-end:-120px;top:-180px}.hero:after{width:260px;height:260px;background:#ffd45c18;inset-inline-start:5%;bottom:-170px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff18;border:1px solid #ffffff25;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;color:#e4f7eb}.hero h1{font:800 clamp(42px,6vw,76px)/1.03 "Baloo 2",sans-serif;letter-spacing:.2px;margin:18px 0 12px;max-width:650px}.hero h1 span{color:var(--yellow)}.hero p{color:#d2e7dc;font-size:17px;line-height:1.9;max-width:520px;margin:0 0 26px}.primary{border:0;border-radius:15px;padding:14px 23px;background:var(--yellow);color:#23463c;font-weight:800;box-shadow:0 5px 0 #d7a832;transition:.2s}.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d7a832}.secondary{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:15px;padding:13px 20px;font-weight:700;margin-inline-start:9px}.hero-art{min-height:300px;position:relative;display:grid;place-items:center}.wheel{width:min(340px,75vw);aspect-ratio:1;border:10px solid #f6c94f;border-radius:50%;position:relative;animation:slowspin 40s linear infinite;box-shadow:0 0 0 8px #ffffff12,0 22px 60px #061e1a55}.wheel:before,.wheel:after{content:"";position:absolute;background:#f6c94f;left:50%;top:50%;transform:translate(-50%,-50%)}.wheel:before{height:100%;width:7px}.wheel:after{width:100%;height:7px}.wheel .hub{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--coral);border:7px solid var(--cream);left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}.pod{position:absolute;width:57px;height:66px;border-radius:18px 18px 23px 23px;background:var(--coral);border:5px solid var(--cream);z-index:3;display:grid;place-items:center;font-size:24px}.p1{top:-34px;left:calc(50% - 28px)}.p2{right:-33px;top:calc(50% - 33px);background:var(--blue)}.p3{bottom:-34px;left:calc(50% - 28px);background:#70b77b}.p4{left:-33px;top:calc(50% - 33px);background:#a58bd5}.spark{position:absolute;font-size:32px;animation:float 3s ease-in-out infinite}.s1{top:10%;right:0}.s2{bottom:5%;left:0;animation-delay:1s}.s3{top:0;left:15%;animation-delay:.5s}@keyframes slowspin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-12px) rotate(12deg)}}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-27px;position:relative;z-index:2}.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}.stat-icon{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:23px}.stat strong{display:block;font:800 23px "Baloo 2",sans-serif;color:var(--forest)}.stat small{color:var(--muted);font-weight:600}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;overflow-x:hidden}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    /* progress + confetti + to-top */
+    .progress{position:fixed;top:0;inset-inline:0;height:4px;z-index:60;background:transparent}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--coral));border-radius:0 4px 4px 0}
+    #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+    .totop{position:fixed;bottom:20px;inset-inline-end:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--yellow);color:var(--forest);font-size:20px;font-weight:800;box-shadow:0 5px 0 #d7a832;z-index:30;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:.25s}.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:active{transform:translateY(3px);box-shadow:0 2px 0 #d7a832}
+    /* nav */
+    .topbar{position:sticky;top:0;z-index:20;background:#fffdf5eF;backdrop-filter:blur(14px);border-bottom:1px solid #e9eadf}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest);font:800 25px "Baloo 2",sans-serif;letter-spacing:.5px}.brand-logo{height:52px;width:auto;max-width:96px;object-fit:contain;display:block;transition:transform .3s}.brand:hover .brand-logo{transform:rotate(-6deg) scale(1.08)}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--yellow);display:none;place-items:center;font-size:24px;box-shadow:inset 0 -4px #eebd36}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{color:#45665d;text-decoration:none;font-size:14px;font-weight:700;position:relative;padding:4px 0}.navlinks a:after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:3px;border-radius:3px;background:var(--coral);transform:scaleX(0);transition:.25s}.navlinks a:hover,.navlinks a.active{color:var(--coral)}.navlinks a:hover:after,.navlinks a.active:after{transform:scaleX(1)}.nav-actions{display:flex;gap:9px;align-items:center}.lang,.menu-btn{border:1px solid var(--line);background:white;border-radius:99px;padding:9px 14px;color:var(--forest);font-weight:700;transition:.2s}.lang:hover{background:var(--yellow)}.menu-btn{display:none}
+    /* hero */
+    .hero{position:relative;overflow:hidden;background:var(--forest);color:white;padding:72px 0 68px;isolation:isolate}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1}.hero:before{width:460px;height:460px;background:#ffffff0b;inset-inline-end:-120px;top:-180px}.hero:after{width:260px;height:260px;background:#ffd45c18;inset-inline-start:5%;bottom:-170px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff18;border:1px solid #ffffff25;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;color:#e4f7eb}.hero-logo{height:58px;width:auto;max-width:130px;object-fit:contain;background:#fff;border-radius:16px;padding:6px 10px;box-shadow:0 6px 0 #0a2b26;animation:bob 3.5s ease-in-out infinite}
+    .hero h1{font:800 clamp(42px,6vw,76px)/1.03 "Baloo 2",sans-serif;letter-spacing:.2px;margin:18px 0 12px;max-width:650px}.hero h1 span{color:var(--yellow);display:inline-block;animation:wiggle 3s ease-in-out infinite}.hero p{color:#d2e7dc;font-size:17px;line-height:1.9;max-width:520px;margin:0 0 26px}.primary{border:0;border-radius:15px;padding:14px 23px;background:var(--yellow);color:#23463c;font-weight:800;box-shadow:0 5px 0 #d7a832;transition:.2s}.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d7a832}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #d7a832}.secondary{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:15px;padding:13px 20px;font-weight:700;margin-inline-start:9px;transition:.2s}.secondary:hover{background:#ffffff28}
+    .hero-art{min-height:300px;position:relative;display:grid;place-items:center}.wheel-btn{background:none;border:0;padding:0;border-radius:50%;position:relative;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.wheel{width:min(340px,75vw);aspect-ratio:1;border:10px solid #f6c94f;border-radius:50%;position:relative;animation:slowspin var(--spin,40s) linear infinite;box-shadow:0 0 0 8px #ffffff12,0 22px 60px #061e1a55}.wheel:before,.wheel:after{content:"";position:absolute;background:#f6c94f;left:50%;top:50%;transform:translate(-50%,-50%)}.wheel:before{height:100%;width:7px}.wheel:after{width:100%;height:7px}.wheel .hub{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--coral);border:7px solid var(--cream);left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}.pod{position:absolute;width:57px;height:66px;border-radius:18px 18px 23px 23px;background:var(--coral);border:5px solid var(--cream);z-index:3;display:grid;place-items:center;font-size:24px;animation:counterspin var(--spin,40s) linear infinite}.p1{top:-34px;left:calc(50% - 28px)}.p2{right:-33px;top:calc(50% - 33px);background:var(--blue)}.p3{bottom:-34px;left:calc(50% - 28px);background:#70b77b}.p4{left:-33px;top:calc(50% - 33px);background:#a58bd5}.wheel-hint{position:absolute;bottom:-6px;background:#ffffff1c;border:1px solid #ffffff30;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#e4f7eb;animation:bob 2.4s ease-in-out infinite}.spark{position:absolute;font-size:32px;animation:float 3s ease-in-out infinite;cursor:pointer;user-select:none;transition:transform .2s}.spark:hover{transform:scale(1.4)}.s1{top:10%;right:0}.s2{bottom:12%;left:0;animation-delay:1s}.s3{top:0;left:15%;animation-delay:.5s}
+    .balloon{position:absolute;bottom:-60px;font-size:34px;opacity:.9;animation:rise linear forwards;pointer-events:none;z-index:-1}
+    @keyframes slowspin{to{transform:rotate(360deg)}}@keyframes counterspin{to{transform:rotate(-360deg)}}@keyframes float{50%{transform:translateY(-12px) rotate(12deg)}}@keyframes bob{50%{transform:translateY(-6px)}}@keyframes wiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) scale(1.04)}}@keyframes rise{to{transform:translateY(-640px) rotate(20deg);opacity:0}}
+    /* stats */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-27px;position:relative;z-index:2}.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;transition:.25s}.stat:hover{transform:translateY(-4px) rotate(-1deg)}.stat-icon{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:23px}.stat strong{display:block;font:800 23px "Baloo 2",sans-serif;color:var(--forest)}.stat small{color:var(--muted);font-weight:600}
     section{padding:76px 0}.section-head{text-align:center;margin-bottom:32px}.kicker{color:#d07a3b;font-size:13px;font-weight:800;letter-spacing:1px}.section-head h2{font:800 clamp(30px,4vw,43px) "Baloo 2",sans-serif;color:var(--forest);margin:7px 0}.section-head p{color:var(--muted);margin:0}
-    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #163b2f0a;transition:.22s;display:flex;flex-direction:column}.project:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.project-top{height:auto;aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;background:#fff!important}.project-top:after{display:none}.project-poster{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#fff}.project-emoji{font-size:64px;z-index:1;filter:drop-shadow(0 8px 5px #0002)}.grade{position:absolute;top:13px;inset-inline-start:13px;background:#fffdf0e8;color:#36594f;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;z-index:2}.project-body{padding:18px;display:flex;flex-direction:column;flex:1}.project-title{display:flex;justify-content:space-between;align-items:start;gap:8px}.project h3{margin:0;color:var(--forest);font:800 21px "Baloo 2",sans-serif}.project .ar-title{font-size:15px;color:#58746b;font-weight:700;margin-top:2px}.slot{font:700 11px "Baloo 2",sans-serif;background:#f1f5ed;color:#638076;padding:5px 9px;border-radius:8px;white-space:nowrap}.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:13px;border-top:1px solid #f0f0e9;color:#7a8d83;font-size:12px}.vote-mini{border:0;border-radius:10px;background:var(--forest);color:white;padding:9px 13px;font-size:12px;font-weight:800}.vote-mini:hover{background:var(--coral)}
-    .vote-section{background:#eaf5ed}.vote-panel{max-width:760px;margin:auto;background:white;border-radius:25px;padding:28px;box-shadow:var(--shadow);border:1px solid #dcebe0}.vote-panel h3{font:800 25px "Baloo 2",sans-serif;color:var(--forest);margin:0 0 7px}.vote-panel>p{color:var(--muted);margin:0 0 18px}.vote-select{width:100%;padding:14px;border:1px solid #dce5db;border-radius:13px;background:#fff;font-size:15px;color:var(--ink)}.vote-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.hint{font-size:12px;color:#839188;line-height:1.7}.vote-message{margin-top:15px;font-size:13px;font-weight:700;min-height:20px}.leader-list{max-width:780px;margin:auto;display:grid;gap:12px}.leader{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:13px;background:white;border:1px solid var(--line);padding:14px 17px;border-radius:16px}.rank{width:36px;height:36px;border-radius:12px;background:#f2f5eb;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif}.leader:nth-child(1) .rank{background:#fff0bc}.leader-name{font-weight:800;color:var(--forest)}.leader-count{font:800 18px "Baloo 2",sans-serif;color:#d17a3c}.bar{height:6px;background:#eff3ec;border-radius:99px;margin-top:7px;overflow:hidden}.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4aa99a,#f5c84f);width:0}
-    .guest-section{background:#fff5e7}.guest-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start}.guest-form,.guest-wall{background:white;border:1px solid #f0e8d9;border-radius:22px;padding:23px;box-shadow:0 8px 30px #714d1710}.guest-form h3,.guest-wall h3{font:800 23px "Baloo 2",sans-serif;color:var(--forest);margin:0 0 5px}.guest-form p{color:var(--muted);font-size:13px;margin:0 0 16px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;font-weight:800;color:#557267}.field input,.field textarea{border:1px solid #e4e9df;border-radius:12px;padding:12px;background:#fffefa;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#65ad9e;box-shadow:0 0 0 3px #65ad9e20}.submit-note{width:100%;border:0;background:var(--coral);color:white;border-radius:12px;padding:13px;font-weight:800}.note-list{display:grid;gap:10px;margin-top:14px}.note{background:#fffcf5;border:1px solid #f1eadc;border-radius:14px;padding:13px 15px}.note strong{font-size:13px;color:var(--forest)}.note p{margin:5px 0 0;color:#65796f;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.empty{padding:20px;text-align:center;color:#8b9a91;font-size:13px}
-    footer{background:var(--forest);color:#d6e8df;padding:30px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{font:800 23px "Baloo 2",sans-serif;color:white}.footer-inner small{color:#a9c8ba}
-    .toast{position:fixed;bottom:20px;inset-inline:20px;margin:auto;width:max-content;max-width:calc(100% - 40px);padding:12px 18px;background:#173f37;color:white;border-radius:12px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translateY(0)}.loading{opacity:.6;pointer-events:none}
-    @media(max-width:850px){.navlinks{display:none}.menu-btn{display:inline-block}.navlinks.open{display:flex;position:absolute;top:76px;inset-inline:0;background:#fffdf5;padding:18px 22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero-art{min-height:260px}.wheel{width:250px}.project-grid{grid-template-columns:repeat(2,1fr)}.guest-grid{grid-template-columns:1fr}}
-    @media(max-width:560px){.wrap{width:min(100% - 26px,1160px)}.nav{height:66px}.brand{font-size:22px}.brand-mark{width:37px;height:37px}.hero{padding:54px 0 56px}.hero h1{font-size:47px}.hero p{font-size:15px}.hero-art{min-height:225px}.wheel{width:205px;border-width:8px}.pod{width:45px;height:52px;font-size:19px}.stats{gap:8px;margin-top:-18px}.stat{padding:12px 9px;gap:7px;flex-direction:column;text-align:center}.stat-icon{width:36px;height:36px;font-size:19px}.stat strong{font-size:19px}.stat small{font-size:10px}section{padding:58px 0}.project-grid{grid-template-columns:1fr 1fr;gap:10px}.project-top{aspect-ratio:4/5;height:auto}.project-emoji{font-size:49px}.project-body{padding:12px}.project h3{font-size:17px}.project .ar-title{font-size:12px}.slot{font-size:10px;padding:4px 6px}.project-foot{font-size:10px;gap:5px}.vote-mini{padding:8px 9px;font-size:10px}.vote-panel{padding:20px}.vote-actions{align-items:stretch;flex-direction:column}.leader{grid-template-columns:34px 1fr auto;padding:12px;gap:9px}.rank{width:32px;height:32px}.guest-form,.guest-wall{padding:18px}.footer-inner{flex-direction:column;text-align:center}.lang{padding:8px 11px}.menu-btn{padding:8px 11px}}
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.reveal.in{opacity:1;transform:none}
+    /* filters */
+    .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 24px}.chip{border:1px solid var(--line);background:white;color:#45665d;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:800;transition:.2s}.chip:hover{transform:translateY(-2px);border-color:var(--teal)}.chip.on{background:var(--forest);color:white;border-color:var(--forest);box-shadow:0 4px 0 #0a2b26}
+    /* projects */
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}.project{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #163b2f0a;transition:box-shadow .22s,transform .15s;display:flex;flex-direction:column;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d;position:relative}.project.reveal{transition:opacity .6s ease,transform .15s,box-shadow .22s}.project:hover{box-shadow:var(--shadow)}.project:after{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff66,transparent 45%);opacity:0;transition:.2s;pointer-events:none}.project:hover:after{opacity:1}
+    .project-top{height:auto;aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;background:#fff!important}.project-poster{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#fff;transition:transform .4s}.project:hover .project-poster{transform:scale(1.05)}.project-emoji{font-size:64px;z-index:1;filter:drop-shadow(0 8px 5px #0002)}.grade{position:absolute;top:13px;inset-inline-start:13px;background:#fffdf0e8;color:#36594f;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;z-index:2}
+    .like{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#fffdf0ee;font-size:18px;display:grid;place-items:center;box-shadow:0 3px 8px #0002;transition:.2s}.like:hover{transform:scale(1.15)}.like.on{animation:pop .4s}@keyframes pop{40%{transform:scale(1.5)}}
+    .project-body{padding:18px;display:flex;flex-direction:column;flex:1}.project-title{display:flex;justify-content:space-between;align-items:start;gap:8px}.project h3{margin:0;color:var(--forest);font:800 21px "Baloo 2",sans-serif}.project .ar-title{font-size:15px;color:#58746b;font-weight:700;margin-top:2px}.slot{font:700 11px "Baloo 2",sans-serif;background:#f1f5ed;color:#638076;padding:5px 9px;border-radius:8px;white-space:nowrap}.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:13px;border-top:1px solid #f0f0e9;color:#7a8d83;font-size:12px}.vote-mini{border:0;border-radius:10px;background:var(--forest);color:white;padding:9px 13px;font-size:12px;font-weight:800;transition:.2s}.vote-mini:hover{background:var(--coral);transform:scale(1.05)}
+    /* vote */
+    .vote-section{background:#eaf5ed}.vote-panel{max-width:760px;margin:auto;background:white;border-radius:25px;padding:28px;box-shadow:var(--shadow);border:1px solid #dcebe0;position:relative}.vote-panel:before,.vote-panel:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#eaf5ed;transform:translateY(-50%)}.vote-panel:before{inset-inline-start:-13px}.vote-panel:after{inset-inline-end:-13px}.vote-panel h3{font:800 25px "Baloo 2",sans-serif;color:var(--forest);margin:0 0 7px}.vote-panel>p{color:var(--muted);margin:0 0 18px}
+    .pick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}.pick{border:2px solid #e3eadf;background:#fbfdf9;border-radius:16px;padding:10px 4px;display:grid;gap:4px;justify-items:center;font-size:11px;font-weight:800;color:#45665d;transition:.2s}.pick .e{font-size:28px;transition:.25s}.pick:hover{transform:translateY(-3px);border-color:var(--teal)}.pick:hover .e{transform:scale(1.2) rotate(-8deg)}.pick.on{border-color:var(--coral);background:#fff3ef;box-shadow:0 4px 0 #ef746244;transform:translateY(-3px)}.pick.on .e{animation:bob 1.2s infinite}
+    .vote-select{width:100%;padding:14px;border:1px solid #dce5db;border-radius:13px;background:#fff;font-size:15px;color:var(--ink)}.vote-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.hint{font-size:12px;color:#839188;line-height:1.7}.vote-message{margin-top:15px;font-size:13px;font-weight:700;min-height:20px}
+    /* leaderboard */
+    .leader-list{max-width:780px;margin:auto;display:grid;gap:12px}.leader{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:13px;background:white;border:1px solid var(--line);padding:14px 17px;border-radius:16px;transition:.25s}.leader:hover{transform:translateX(-4px);box-shadow:var(--shadow)}[dir=ltr] .leader:hover{transform:translateX(4px)}.rank{width:40px;height:40px;border-radius:12px;background:#f2f5eb;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}.rank.medal{background:transparent;font-size:30px}.leader:nth-child(1){border-color:#f5d97a;background:linear-gradient(90deg,#fffbe9,#fff)}.leader-name{font-weight:800;color:var(--forest)}.leader-count{font:800 18px "Baloo 2",sans-serif;color:#d17a3c}.bar{height:8px;background:#eff3ec;border-radius:99px;margin-top:7px;overflow:hidden}.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4aa99a,#f5c84f);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+    /* guest */
+    .guest-section{background:#fff5e7}.guest-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start}.guest-form,.guest-wall{background:white;border:1px solid #f0e8d9;border-radius:22px;padding:23px;box-shadow:0 8px 30px #714d1710}.guest-form h3,.guest-wall h3{font:800 23px "Baloo 2",sans-serif;color:var(--forest);margin:0 0 5px}.guest-form p{color:var(--muted);font-size:13px;margin:0 0 16px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;font-weight:800;color:#557267}.field input,.field textarea{border:1px solid #e4e9df;border-radius:12px;padding:12px;background:#fffefa;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#65ad9e;box-shadow:0 0 0 3px #65ad9e20}.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.emoji-row button{border:1px solid #eee5d3;background:#fffdf7;border-radius:10px;width:40px;height:40px;font-size:20px;transition:.2s}.emoji-row button:hover{transform:scale(1.2) rotate(-6deg);background:#fff0bc}.counter{font-size:11px;color:#98a59d;text-align:end}.submit-note{width:100%;border:0;background:var(--coral);color:white;border-radius:12px;padding:13px;font-weight:800;transition:.2s}.submit-note:hover{transform:translateY(-2px);box-shadow:0 5px 0 #c4584a}.note-list{display:grid;gap:10px;margin-top:14px}.note{background:#fffcf5;border:1px solid #f1eadc;border-radius:14px;padding:13px 15px;animation:slidein .5s both}.note:nth-child(odd){transform:rotate(-.4deg)}.note:nth-child(even){transform:rotate(.4deg)}@keyframes slidein{from{opacity:0;translate:0 14px}}.note strong{font-size:13px;color:var(--forest)}.note p{margin:5px 0 0;color:#65796f;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.empty{padding:20px;text-align:center;color:#8b9a91;font-size:13px}
+    footer{background:var(--forest);color:#d6e8df;padding:30px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-left{display:flex;align-items:center;gap:14px}.footer-logo{height:54px;width:auto;max-width:110px;object-fit:contain;background:#fff;border-radius:14px;padding:5px 9px}.footer-brand{font:800 23px "Baloo 2",sans-serif;color:white}.footer-inner small{color:#a9c8ba}
+    .toast{position:fixed;bottom:20px;inset-inline:20px;margin:auto;width:max-content;max-width:calc(100% - 40px);padding:12px 18px;background:#173f37;color:white;border-radius:12px;box-shadow:var(--shadow);z-index:80;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translateY(0)}.loading{opacity:.6;pointer-events:none}
+    @media(max-width:850px){.navlinks{display:none}.menu-btn{display:inline-block}.navlinks.open{display:flex;position:absolute;top:76px;inset-inline:0;background:#fffdf5;padding:18px 22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.hero-grid{grid-template-columns:1fr;text-align:center}.hero-badges{justify-content:center}.hero p{margin-inline:auto}.hero-art{min-height:260px}.wheel{width:250px}.project-grid{grid-template-columns:repeat(2,1fr)}.guest-grid{grid-template-columns:1fr}.pick-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:560px){.wrap{width:min(100% - 26px,1160px)}.nav{height:66px}.brand{font-size:22px}.brand-logo{height:44px}.hero{padding:54px 0 56px}.hero h1{font-size:47px}.hero p{font-size:15px}.hero-art{min-height:225px}.wheel{width:205px;border-width:8px}.pod{width:45px;height:52px;font-size:19px}.stats{gap:8px;margin-top:-18px}.stat{padding:12px 9px;gap:7px;flex-direction:column;text-align:center}.stat-icon{width:36px;height:36px;font-size:19px}.stat strong{font-size:19px}.stat small{font-size:10px}section{padding:58px 0}.project-grid{grid-template-columns:1fr 1fr;gap:10px}.project-emoji{font-size:49px}.project-body{padding:12px}.project h3{font-size:17px}.project .ar-title{font-size:12px}.slot{font-size:10px;padding:4px 6px}.project-foot{font-size:10px;gap:5px}.vote-mini{padding:8px 9px;font-size:10px}.vote-panel{padding:20px}.vote-panel:before,.vote-panel:after{display:none}.pick-grid{grid-template-columns:repeat(3,1fr)}.vote-actions{align-items:stretch;flex-direction:column}.leader{grid-template-columns:36px 1fr auto;padding:12px;gap:9px}.rank{width:34px;height:34px}.guest-form,.guest-wall{padding:18px}.footer-inner{flex-direction:column;text-align:center}.footer-left{flex-direction:column}.lang{padding:8px 11px}.menu-btn{padding:8px 11px}.project:hover{box-shadow:0 8px 26px #163b2f0a}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
+<div class="progress"><span id="progressBar"></span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button class="totop" id="toTop" type="button" aria-label="Back to top">↑</button>
+
 <header class="topbar">
   <div class="wrap nav">
-    <a class="brand" href="#home"><span class="brand-mark">🎡</span> STEAM PARK</a>
+    <a class="brand" href="#home">
+      <img class="brand-logo" src="posters/automind.png" alt="Auto Mind" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark">🎡</span>
+      <span>STEAM PARK</span>
+    </a>
     <nav class="navlinks" id="navlinks">
       <a href="#projects" data-i18n="navProjects">المشاريع</a>
       <a href="#vote" data-i18n="navVote">صوّت</a>
@@ -46,37 +82,45 @@
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow" data-i18n="eyebrow">✨ مهرجان الابتكار والإبداع</span>
+        <div class="hero-badges">
+          <img class="hero-logo" src="posters/automind.jpg" alt="Auto Mind" onerror="this.style.display='none'">
+          <span class="eyebrow" data-i18n="eyebrow">✨ مهرجان الابتكار والإبداع</span>
+        </div>
         <h1 data-i18n-html="heroTitle">عالم من <span>الأفكار</span><br>والمرح!</h1>
         <p data-i18n="heroText">هنا تتحول الأفكار إلى اختراعات، والروبوتات إلى ألعاب مذهلة. استكشف مشاريعنا، جرّب، وصوّت لمشروعك المفضل!</p>
         <a href="#projects"><button class="primary" data-i18n="explore">يلا نستكشف! 🚀</button></a>
         <a href="#vote"><button class="secondary" data-i18n="voteNow">صوّت لمشروعك</button></a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="spark s1">✦</span><span class="spark s2">⭐</span><span class="spark s3">✨</span>
-        <div class="wheel"><div class="pod p1">🎈</div><div class="pod p2">🎟️</div><div class="pod p3">🎁</div><div class="pod p4">🤖</div><div class="hub"></div></div>
+      <div class="hero-art">
+        <span class="spark s1" data-pop>✦</span><span class="spark s2" data-pop>⭐</span><span class="spark s3" data-pop>✨</span>
+        <button class="wheel-btn" id="wheelBtn" type="button" aria-label="Spin the wheel">
+          <div class="wheel"><div class="pod p1">🎈</div><div class="pod p2">🎟️</div><div class="pod p3">🎁</div><div class="pod p4">🤖</div><div class="hub"></div></div>
+        </button>
+        <span class="wheel-hint" data-i18n="wheelHint">اضغط على العجلة! 🎡</span>
       </div>
     </div>
   </section>
 
   <div class="wrap stats">
-    <div class="stat"><span class="stat-icon">🤖</span><div><strong id="projectCount">10</strong><small data-i18n="statProjects">مشاريع مبتكرة</small></div></div>
-    <div class="stat"><span class="stat-icon">🗳️</span><div><strong id="voteCount">—</strong><small data-i18n="statVotes">أصوات الزوار</small></div></div>
-    <div class="stat"><span class="stat-icon">💬</span><div><strong id="noteCount">—</strong><small data-i18n="statNotes">رسائل الزوار</small></div></div>
+    <div class="stat reveal"><span class="stat-icon">🤖</span><div><strong id="projectCount">10</strong><small data-i18n="statProjects">مشاريع مبتكرة</small></div></div>
+    <div class="stat reveal" style="--d:.1s"><span class="stat-icon">🗳️</span><div><strong id="voteCount">—</strong><small data-i18n="statVotes">أصوات الزوار</small></div></div>
+    <div class="stat reveal" style="--d:.2s"><span class="stat-icon">💬</span><div><strong id="noteCount">—</strong><small data-i18n="statNotes">رسائل الزوار</small></div></div>
   </div>
 
   <section id="projects">
     <div class="wrap">
-      <div class="section-head"><span class="kicker" data-i18n="projectsKicker">DISCOVER THE PARK</span><h2 data-i18n="projectsTitle">اكتشف مشاريعنا</h2><p data-i18n="projectsSub">كل مشروع فكرة، وكل فكرة بداية لاختراع جديد.</p></div>
+      <div class="section-head reveal"><span class="kicker" data-i18n="projectsKicker">DISCOVER THE PARK</span><h2 data-i18n="projectsTitle">اكتشف مشاريعنا</h2><p data-i18n="projectsSub">كل مشروع فكرة، وكل فكرة بداية لاختراع جديد.</p></div>
+      <div class="filters" id="filters"></div>
       <div class="project-grid" id="projectGrid"></div>
     </div>
   </section>
 
   <section class="vote-section" id="vote">
     <div class="wrap">
-      <div class="section-head"><span class="kicker" data-i18n="voteKicker">YOUR VOICE MATTERS</span><h2 data-i18n="voteTitle">من يستحق لقب نجم الملاهي؟</h2><p data-i18n="voteSub">اختر مشروعك المفضل — صوت واحد لكل زائر على هذا المتصفح/الجهاز.</p></div>
-      <div class="vote-panel">
+      <div class="section-head reveal"><span class="kicker" data-i18n="voteKicker">YOUR VOICE MATTERS</span><h2 data-i18n="voteTitle">من يستحق لقب نجم الملاهي؟</h2><p data-i18n="voteSub">اختر مشروعك المفضل — صوت واحد لكل زائر على هذا المتصفح/الجهاز.</p></div>
+      <div class="vote-panel reveal">
         <h3 data-i18n="votePanelTitle">🎟️ بطاقة التصويت</h3><p data-i18n="votePanelSub">اختر المشروع الذي أعجبك أكثر ثم أرسل صوتك.</p>
+        <div class="pick-grid" id="pickGrid"></div>
         <select class="vote-select" id="voteSelect"><option value="" data-i18n="chooseProject">اختر مشروعًا...</option></select>
         <div class="vote-actions"><span class="hint" data-i18n="voteHint">سيتم حفظ التصويت في قاعدة البيانات. لا يمكن تغيير الاختيار بعد الإرسال.</span><button class="primary" id="castVote" type="button" data-i18n="castVote">اعتماد التصويت 🗳️</button></div>
         <div class="vote-message" id="voteMessage" aria-live="polite"></div>
@@ -86,29 +130,35 @@
 
   <section id="leaderboard">
     <div class="wrap">
-      <div class="section-head"><span class="kicker" data-i18n="leaderKicker">THE CROWD HAS SPOKEN</span><h2 data-i18n="leaderTitle">لوحة المتصدرين</h2><p data-i18n="leaderSub">الترتيب يتحدث تلقائيًا مع وصول الأصوات.</p></div>
+      <div class="section-head reveal"><span class="kicker" data-i18n="leaderKicker">THE CROWD HAS SPOKEN</span><h2 data-i18n="leaderTitle">لوحة المتصدرين</h2><p data-i18n="leaderSub">الترتيب يتحدث تلقائيًا مع وصول الأصوات.</p></div>
       <div class="leader-list" id="leaderList"><div class="empty" data-i18n="loading">جاري تحميل النتائج...</div></div>
     </div>
   </section>
 
   <section class="guest-section" id="guestbook">
     <div class="wrap">
-      <div class="section-head"><span class="kicker" data-i18n="guestKicker">LEAVE A LITTLE SPARK</span><h2 data-i18n="guestTitle">جدار رسائل الزوار</h2><p data-i18n="guestSub">كلمة منك قد تلهم مخترعًا صغيرًا!</p></div>
+      <div class="section-head reveal"><span class="kicker" data-i18n="guestKicker">LEAVE A LITTLE SPARK</span><h2 data-i18n="guestTitle">جدار رسائل الزوار</h2><p data-i18n="guestSub">كلمة منك قد تلهم مخترعًا صغيرًا!</p></div>
       <div class="guest-grid">
-        <form class="guest-form" id="guestForm">
+        <form class="guest-form reveal" id="guestForm">
           <h3 data-i18n="guestFormTitle">💌 اترك لنا رسالة</h3><p data-i18n="guestFormSub">شاركنا رأيك أو اكتب كلمة تشجيع للطلاب.</p>
           <div class="field"><label for="guestName" data-i18n="nameLabel">اسمك (اختياري)</label><input id="guestName" maxlength="40" placeholder="زائر" data-i18n-placeholder="namePlaceholder"></div>
-          <div class="field"><label for="guestMessage" data-i18n="messageLabel">رسالتك</label><textarea id="guestMessage" minlength="2" maxlength="400" required placeholder="مشروعكم كان رائعًا!" data-i18n-placeholder="messagePlaceholder"></textarea></div>
+          <div class="field"><label for="guestMessage" data-i18n="messageLabel">رسالتك</label>
+            <div class="emoji-row" id="emojiRow">
+              <button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="🤩">🤩</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="🚀">🚀</button><button type="button" data-emoji="💚">💚</button><button type="button" data-emoji="🤖">🤖</button>
+            </div>
+            <textarea id="guestMessage" minlength="2" maxlength="400" required placeholder="مشروعكم كان رائعًا!" data-i18n-placeholder="messagePlaceholder"></textarea>
+            <div class="counter"><span id="charCount">0</span>/400</div>
+          </div>
           <button class="submit-note" type="submit" data-i18n="sendNote">إرسال الرسالة ✨</button>
           <div class="vote-message" id="guestMessageStatus" aria-live="polite"></div>
         </form>
-        <div class="guest-wall"><h3 data-i18n="wallTitle">💬 رسائل ملهمة</h3><p class="hint" data-i18n="wallHint">تظهر الرسائل بعد مراجعتها واعتمادها.</p><div class="note-list" id="noteList"><div class="empty" data-i18n="loading">جاري تحميل الرسائل...</div></div></div>
+        <div class="guest-wall reveal" style="--d:.1s"><h3 data-i18n="wallTitle">💬 رسائل ملهمة</h3><p class="hint" data-i18n="wallHint">تظهر الرسائل بعد مراجعتها واعتمادها.</p><div class="note-list" id="noteList"><div class="empty" data-i18n="loading">جاري تحميل الرسائل...</div></div></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap footer-inner"><div><div class="footer-brand">🎡 STEAM PARK</div><small data-i18n="footerTag">حيث تلتقي العلوم بالخيال والمرح.</small></div><small>© <span id="year"></span> STEAM PARK · <span data-i18n="footerMade">صُنع بشغف وإبداع</span></small></div></footer>
+<footer><div class="wrap footer-inner"><div class="footer-left"><img class="footer-logo" src="posters/automind.png" alt="Auto Mind" onerror="this.style.display='none'"><div><div class="footer-brand">🎡 STEAM PARK</div><small data-i18n="footerTag">حيث تلتقي العلوم بالخيال والمرح.</small></div></div><small>© <span id="year"></span> STEAM PARK · <span data-i18n="footerMade">صُنع بشغف وإبداع</span></small></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
@@ -136,8 +186,8 @@
     ar:{
       navProjects:"المشاريع",navVote:"صوّت",navBoard:"المتصدرون",navGuest:"آراء الزوار",
       eyebrow:"✨ مهرجان الابتكار والإبداع",heroTitle:'عالم من <span>الأفكار</span><br>والمرح!',heroText:"هنا تتحول الأفكار إلى اختراعات، والروبوتات إلى ألعاب مذهلة. استكشف مشاريعنا، جرّب، وصوّت لمشروعك المفضل!",
-      explore:"يلا نستكشف! 🚀",voteNow:"صوّت لمشروعك",statProjects:"مشاريع مبتكرة",statVotes:"أصوات الزوار",statNotes:"رسائل الزوار",
-      projectsKicker:"DISCOVER THE PARK",projectsTitle:"اكتشف مشاريعنا",projectsSub:"كل مشروع فكرة، وكل فكرة بداية لاختراع جديد.",
+      explore:"يلا نستكشف! 🚀",voteNow:"صوّت لمشروعك",statProjects:"مشاريع مبتكرة",statVotes:"أصوات الزوار",statNotes:"رسائل الزوار",wheelHint:"اضغط على العجلة! 🎡",
+      projectsKicker:"DISCOVER THE PARK",projectsTitle:"اكتشف مشاريعنا",projectsSub:"كل مشروع فكرة، وكل فكرة بداية لاختراع جديد.",filterAll:"الكل",
       voteKicker:"YOUR VOICE MATTERS",voteTitle:"من يستحق لقب نجم الملاهي؟",voteSub:"اختر مشروعك المفضل — صوت واحد لكل زائر على هذا المتصفح/الجهاز.",
       votePanelTitle:"🎟️ بطاقة التصويت",votePanelSub:"اختر المشروع الذي أعجبك أكثر ثم أرسل صوتك.",chooseProject:"اختر مشروعًا...",
       voteHint:"سيتم حفظ التصويت في قاعدة البيانات. لا يمكن تغيير الاختيار بعد الإرسال.",castVote:"اعتماد التصويت 🗳️",
@@ -150,13 +200,13 @@
       voteSuccess:"تم تسجيل صوتك بنجاح! شكرًا لمشاركتك 💚",alreadyVoted:"يبدو أنك صوّتت بالفعل من هذا المتصفح.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",
       chooseError:"اختر مشروعًا أولًا.",authError:"تعذر تهيئة جلسة التصويت. تأكد من تفعيل الدخول المجهول في إعدادات Supabase.",
       noteSuccess:"وصلتنا رسالتك! ستظهر بعد مراجعتها 💌",noteError:"تعذر إرسال الرسالة. حاول مرة أخرى.",loadingError:"تعذر تحميل البيانات حاليًا.",
-      rank:"المركز"
+      rank:"المركز",liked:"أُضيف إلى مفضلتك 💛",popped:"✨"
     },
     en:{
       navProjects:"Projects",navVote:"Vote",navBoard:"Leaderboard",navGuest:"Guestbook",
       eyebrow:"✨ INNOVATION & CREATIVITY FESTIVAL",heroTitle:'A WORLD OF <span>IDEAS</span><br>& FUN!',heroText:"Where ideas turn into inventions and robots become amazing rides. Explore our projects, have fun, and vote for your favourite!",
-      explore:"LET'S EXPLORE! 🚀",voteNow:"Vote for a project",statProjects:"Creative projects",statVotes:"Visitor votes",statNotes:"Guest messages",
-      projectsKicker:"DISCOVER THE PARK",projectsTitle:"Explore the projects",projectsSub:"Every project starts with an idea. Every idea can become an invention.",
+      explore:"LET'S EXPLORE! 🚀",voteNow:"Vote for a project",statProjects:"Creative projects",statVotes:"Visitor votes",statNotes:"Guest messages",wheelHint:"Tap the wheel! 🎡",
+      projectsKicker:"DISCOVER THE PARK",projectsTitle:"Explore the projects",projectsSub:"Every project starts with an idea. Every idea can become an invention.",filterAll:"All",
       voteKicker:"YOUR VOICE MATTERS",voteTitle:"Who deserves the Park Star title?",voteSub:"Choose your favourite project — one vote per visitor on this browser/device.",
       votePanelTitle:"🎟️ Your voting ticket",votePanelSub:"Pick the project you enjoyed most and cast your vote.",chooseProject:"Choose a project...",
       voteHint:"Your vote is saved to the database. You cannot change it after submission.",castVote:"CAST MY VOTE 🗳️",
@@ -170,15 +220,50 @@
       voteError:"We couldn't record your vote. Please try again.",chooseError:"Please choose a project first.",
       authError:"We couldn't start a voting session. Please enable anonymous sign-ins in Supabase settings.",
       noteSuccess:"Your message has been received! It will appear after review 💌",noteError:"We couldn't send your message. Please try again.",
-      loadingError:"Data could not be loaded right now.",rank:"Place"
+      loadingError:"Data could not be loaded right now.",rank:"Place",liked:"Added to your favourites 💛",popped:"✨"
     }
   };
 
   let lang = localStorage.getItem("steampark-lang") || "ar";
   let cachedVotes = [];
+  let gradeFilter = "all";
+  let favs = new Set(JSON.parse(localStorage.getItem("steampark-favs") || "[]"));
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
   const tr = key => T[lang][key] || key;
   const projectName = p => lang === "ar" ? p.ar : p.en;
+  const fmt = n => Number(n).toLocaleString(lang==="ar"?"ar-SA":"en-US");
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  const observeReveals = () => document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+
+  /* ---------- confetti ---------- */
+  const cv = $("confetti"), cx = cv.getContext("2d"); let parts = [], raf = 0;
+  const sizeCv = () => {cv.width = innerWidth; cv.height = innerHeight}; sizeCv(); addEventListener("resize", sizeCv);
+  function confetti(x = innerWidth/2, y = innerHeight/2, n = 90){
+    if(reduceMotion) return;
+    const colors = ["#ffd45c","#ef7462","#43a99b","#83b9dc","#a58bd5","#70b77b"];
+    for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,g:.28,r:4+Math.random()*5,c:colors[i%colors.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:90+Math.random()*50})}
+    if(!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts = parts.filter(p=>p.life-->0);
+    parts.forEach(p=>{p.vy+=p.g;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});
+    raf = parts.length ? requestAnimationFrame(tick) : (cx.clearRect(0,0,cv.width,cv.height),0);
+  }
+
+  /* ---------- animated numbers ---------- */
+  function animateNumber(el, to){
+    const from = Number(el.dataset.v || 0); el.dataset.v = to;
+    if(reduceMotion || from === to){el.textContent = fmt(to);return}
+    const t0 = performance.now(), dur = 900;
+    const step = t => {const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- language ---------- */
   function setLang(next){
     lang = next; localStorage.setItem("steampark-lang",lang);
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -186,39 +271,73 @@
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = tr(el.dataset.i18n));
     document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = tr(el.dataset.i18nHtml));
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.placeholder = tr(el.dataset.i18nPlaceholder));
-    renderProjects(); renderVoteOptions(); renderLeaderboard(cachedVotes);
+    renderFilters(); renderProjects(); renderVoteOptions(); renderLeaderboard(cachedVotes);
     $("year").textContent = new Date().getFullYear();
   }
   function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+
+  /* ---------- projects ---------- */
+  function renderFilters(){
+    const grades=[...new Set(PROJECTS.map(p=>p.grade))].sort();
+    $("filters").innerHTML=[`<button class="chip ${gradeFilter==="all"?"on":""}" data-g="all">${tr("filterAll")}</button>`,...grades.map(g=>`<button class="chip ${String(gradeFilter)===String(g)?"on":""}" data-g="${g}">${tr("grade")} ${g}</button>`)].join("");
+    $("filters").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{gradeFilter=b.dataset.g;renderFilters();renderProjects()}));
+  }
   function renderProjects(){
-    $("projectGrid").innerHTML = PROJECTS.map(p=>`
-      <article class="project">
+    const list=PROJECTS.filter(p=>gradeFilter==="all"||String(p.grade)===String(gradeFilter));
+    $("projectGrid").innerHTML = list.map((p,i)=>`
+      <article class="project reveal" style="--d:${(i%3)*.08}s">
         <div class="project-top" style="background:${p.color}">
           <img class="project-poster" src="${p.poster}" alt="${projectName(p)}" loading="lazy" decoding="async"
                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
           <span class="project-emoji" style="display:none">${p.emoji}</span>
           <span class="grade">${tr("grade")} ${p.grade}</span>
+          <button class="like ${favs.has(p.id)?"on":""}" data-fav="${p.id}" type="button" aria-label="Favourite">${favs.has(p.id)?"💛":"🤍"}</button>
         </div>
         <div class="project-body">
           <div class="project-title"><div><h3>${p.en}</h3><div class="ar-title">${p.ar}</div></div><span class="slot">${p.slot}</span></div>
           <div class="project-foot"><span>${tr("grade")} ${p.grade}</span><button class="vote-mini" data-vote="${p.id}">${tr("vote")} ↗</button></div>
         </div>
       </article>`).join("");
-    document.querySelectorAll("[data-vote]").forEach(btn=>btn.addEventListener("click",()=>{$("voteSelect").value=btn.dataset.vote;$("vote").scrollIntoView({behavior:"smooth"});}));
+    document.querySelectorAll("[data-vote]").forEach(btn=>btn.addEventListener("click",()=>{selectProject(btn.dataset.vote);$("vote").scrollIntoView({behavior:"smooth"});}));
+    document.querySelectorAll("[data-fav]").forEach(btn=>btn.addEventListener("click",e=>{
+      const id=btn.dataset.fav;
+      if(favs.has(id)){favs.delete(id);btn.textContent="🤍";btn.classList.remove("on")}
+      else{favs.add(id);btn.textContent="💛";btn.classList.add("on");const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,22);toast(tr("liked"))}
+      localStorage.setItem("steampark-favs",JSON.stringify([...favs]));
+    }));
+    if(matchMedia("(pointer:fine)").matches&&!reduceMotion){
+      document.querySelectorAll(".project").forEach(c=>{
+        c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--ry",((x-.5)*8)+"deg");c.style.setProperty("--rx",((.5-y)*8)+"deg");c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
+        c.addEventListener("mouseleave",()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")});
+      });
+    }
+    observeReveals();
+  }
+
+  /* ---------- vote picker ---------- */
+  function selectProject(id){
+    $("voteSelect").value=id;
+    document.querySelectorAll(".pick").forEach(b=>b.classList.toggle("on",b.dataset.pick===id));
   }
   function renderVoteOptions(){
     const selected=$("voteSelect").value;
     $("voteSelect").innerHTML=`<option value="">${tr("chooseProject")}</option>`+PROJECTS.map(p=>`<option value="${p.id}">${projectName(p)} — ${p.en}</option>`).join("");
-    $("voteSelect").value=selected;
+    $("pickGrid").innerHTML=PROJECTS.map(p=>`<button type="button" class="pick" data-pick="${p.id}"><span class="e">${p.emoji}</span><span>${projectName(p)}</span></button>`).join("");
+    $("pickGrid").querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>selectProject(b.dataset.pick)));
+    selectProject(selected);
   }
+  $("voteSelect").addEventListener("change",e=>selectProject(e.target.value));
+
+  /* ---------- leaderboard ---------- */
   function renderLeaderboard(rows){
     cachedVotes=rows||[];
     const map=new Map(cachedVotes.map(r=>[r.project_id,Number(r.vote_count)]));
     const sorted=PROJECTS.map(p=>({...p,count:map.get(p.id)||0})).sort((a,b)=>b.count-a.count||a.en.localeCompare(b.en));
-    const total=sorted.reduce((s,p)=>s+p.count,0); $("voteCount").textContent=total.toLocaleString(lang==="ar"?"ar-SA":"en-US");
-    const max=Math.max(1,...sorted.map(p=>p.count));
+    const total=sorted.reduce((s,p)=>s+p.count,0); animateNumber($("voteCount"),total);
+    const max=Math.max(1,...sorted.map(p=>p.count)), medals=["🥇","🥈","🥉"];
     $("leaderList").innerHTML=sorted.map((p,i)=>`
-      <div class="leader"><div class="rank">${i+1}</div><div><div class="leader-name">${projectName(p)}</div><div class="bar"><span style="width:${p.count/max*100}%"></span></div></div><div class="leader-count">${p.count} <small>${tr("votes")}</small></div></div>`).join("");
+      <div class="leader"><div class="rank ${i<3?"medal":""}">${i<3?medals[i]:i+1}</div><div><div class="leader-name">${p.emoji} ${projectName(p)}</div><div class="bar"><span data-w="${p.count/max*100}"></span></div></div><div class="leader-count">${fmt(p.count)} <small>${tr("votes")}</small></div></div>`).join("");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar span").forEach(s=>s.style.width=s.dataset.w+"%")));
   }
   async function refreshVotes(){
     const {data,error}=await supabase.from("vote_totals").select("project_id,vote_count");
@@ -228,10 +347,12 @@
   async function refreshNotes(){
     const {data,error}=await supabase.from("guest_notes").select("id,display_name,message,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);
     if(error){console.error(error);$("noteList").innerHTML=`<div class="empty">${tr("loadingError")}</div>`;return}
-    $("noteCount").textContent=(data||[]).length.toLocaleString(lang==="ar"?"ar-SA":"en-US");
+    animateNumber($("noteCount"),(data||[]).length);
     $("noteList").innerHTML=data?.length?data.map(n=>`<article class="note"><strong>${escapeHtml(n.display_name|| (lang==="ar"?"زائر":"Guest"))}</strong><p>${escapeHtml(n.message)}</p></article>`).join(""):`<div class="empty">${tr("noNotes")}</div>`;
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+  /* ---------- actions ---------- */
   async function castVote(){
     const projectId=$("voteSelect").value;const msg=$("voteMessage");
     if(!projectId){msg.textContent=tr("chooseError");return}
@@ -244,23 +365,51 @@
       if(error){
         if(error.code==="23505"){msg.textContent=tr("alreadyVoted");}
         else {console.error(error);msg.textContent=tr("voteError");}
-      } else {msg.textContent=tr("voteSuccess");$("voteSelect").value="";await refreshVotes();}
+      } else {msg.textContent=tr("voteSuccess");selectProject("");confetti();await refreshVotes();}
     }catch(e){console.error(e);msg.textContent=tr("authError")}
     finally{$("castVote").classList.remove("loading")}
   }
   async function sendNote(e){
     e.preventDefault();const status=$("guestMessageStatus"),name=$("guestName").value.trim(),message=$("guestMessage").value.trim();
     if(message.length<2)return;
-    const btn=$("guestForm").querySelector("button");btn.classList.add("loading");status.textContent="";
+    const btn=$("guestForm").querySelector(".submit-note");btn.classList.add("loading");status.textContent="";
     const {error}=await supabase.from("guest_notes").insert({display_name:name|| (lang==="ar"?"زائر":"Guest"),message,approved:false});
-    if(error){console.error(error);status.textContent=tr("noteError")}else{$("guestForm").reset();status.textContent=tr("noteSuccess")}
+    if(error){console.error(error);status.textContent=tr("noteError")}else{$("guestForm").reset();$("charCount").textContent="0";status.textContent=tr("noteSuccess");confetti(innerWidth/2,innerHeight*.6,60)}
     btn.classList.remove("loading");
   }
+
+  /* ---------- fun extras ---------- */
+  const wheelBtn=$("wheelBtn"),heroEl=$("home");let fastTimer;
+  function balloon(){
+    const b=document.createElement("span");b.className="balloon";b.textContent=["🎈","🎈","⭐","🎟️","🤖"][Math.floor(Math.random()*5)];
+    b.style.left=Math.random()*100+"%";b.style.animationDuration=(4+Math.random()*3)+"s";heroEl.appendChild(b);setTimeout(()=>b.remove(),7500);
+  }
+  wheelBtn.addEventListener("click",e=>{
+    wheelBtn.parentElement.style.setProperty("--spin","2.5s");clearTimeout(fastTimer);
+    fastTimer=setTimeout(()=>wheelBtn.parentElement.style.setProperty("--spin","40s"),2600);
+    const r=wheelBtn.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,50);
+    if(!reduceMotion)for(let i=0;i<6;i++)setTimeout(balloon,i*180);
+  });
+  document.querySelectorAll("[data-pop]").forEach(s=>s.addEventListener("click",()=>{const r=s.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,26)}));
+  $("emojiRow").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const t=$("guestMessage");if(t.value.length<399){t.value+=b.dataset.emoji;t.dispatchEvent(new Event("input"));t.focus()}}));
+  $("guestMessage").addEventListener("input",e=>$("charCount").textContent=e.target.value.length);
+
+  /* scroll progress, back-to-top, active nav */
+  const links=[...document.querySelectorAll("#navlinks a")],targets=links.map(a=>document.querySelector(a.getAttribute("href")));
+  addEventListener("scroll",()=>{
+    const h=document.documentElement,y=h.scrollTop;
+    $("progressBar").style.width=(y/(h.scrollHeight-h.clientHeight)*100)+"%";
+    $("toTop").classList.toggle("show",y>700);
+    let cur=-1;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=i});
+    links.forEach((a,i)=>a.classList.toggle("active",i===cur));
+  },{passive:true});
+  $("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
   $("langBtn").addEventListener("click",()=>setLang(lang==="ar"?"en":"ar"));
   $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
   document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
   $("castVote").addEventListener("click",castVote);$("guestForm").addEventListener("submit",sendNote);
-  $("year").textContent=new Date().getFullYear();setLang(lang);
+  $("year").textContent=new Date().getFullYear();setLang(lang);observeReveals();
   await Promise.all([refreshVotes(),refreshNotes()]);
   setInterval(()=>{refreshVotes();refreshNotes()},15000);
   supabase.channel("steam-park-live").on("postgres_changes",{event:"*",schema:"public",table:"vote_totals"},refreshVotes).on("postgres_changes",{event:"*",schema:"public",table:"guest_notes"},refreshNotes).subscribe();
