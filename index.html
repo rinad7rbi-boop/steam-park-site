@@ -139,20 +139,11 @@
     <div class="wrap">
       <div class="section-head reveal"><span class="kicker" data-i18n="guestKicker">LEAVE A LITTLE SPARK</span><h2 data-i18n="guestTitle">جدار رسائل الزوار</h2><p data-i18n="guestSub">كلمة منك قد تلهم مخترعًا صغيرًا!</p></div>
       <div class="guest-grid">
-        <form class="guest-form reveal" id="guestForm">
-          <h3 data-i18n="guestFormTitle">💌 اترك لنا رسالة</h3><p data-i18n="guestFormSub">شاركنا رأيك أو اكتب كلمة تشجيع للطلاب.</p>
-          <div class="field"><label for="guestName" data-i18n="nameLabel">اسمك (اختياري)</label><input id="guestName" maxlength="40" placeholder="زائر" data-i18n-placeholder="namePlaceholder"></div>
-          <div class="field"><label for="guestMessage" data-i18n="messageLabel">رسالتك</label>
-            <div class="emoji-row" id="emojiRow">
-              <button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="🤩">🤩</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="🚀">🚀</button><button type="button" data-emoji="💚">💚</button><button type="button" data-emoji="🤖">🤖</button>
-            </div>
-            <textarea id="guestMessage" minlength="2" maxlength="400" required placeholder="مشروعكم كان رائعًا!" data-i18n-placeholder="messagePlaceholder"></textarea>
-            <div class="counter"><span id="charCount">0</span>/400</div>
-          </div>
-          <button class="submit-note" type="submit" data-i18n="sendNote">إرسال الرسالة ✨</button>
-          <div class="vote-message" id="guestMessageStatus" aria-live="polite"></div>
-        </form>
-        <div class="guest-wall reveal" style="--d:.1s"><h3 data-i18n="wallTitle">💬 رسائل ملهمة</h3><p class="hint" data-i18n="wallHint">تظهر الرسائل بعد مراجعتها واعتمادها.</p><div class="note-list" id="noteList"><div class="empty" data-i18n="loading">جاري تحميل الرسائل...</div></div></div>
+        <div class="guest-form reveal" style="text-align:center">
+          <h3 data-i18n="guestClosedTitle">💌 شكرًا لكل من شاركنا كلمته</h3>
+          <p data-i18n="guestClosedSub">تم إغلاق استقبال الرسائل بعد انتهاء المعرض. نعتز بكل رسالة وصلتنا!</p>
+        </div>
+        <div class="guest-wall reveal" style="--d:.1s"><h3 data-i18n="wallTitle">💬 رسائل ملهمة</h3><p class="hint" data-i18n="wallHint">رسائل زوارنا ومشاركاتهم.</p><div class="note-list" id="noteList"><div class="empty" data-i18n="loading">جاري تحميل الرسائل...</div></div></div>
       </div>
     </div>
   </section>
@@ -220,9 +211,9 @@
       voteHint:"سيتم حفظ التصويت في قاعدة البيانات. لا يمكن تغيير الاختيار بعد الإرسال.",castVote:"اعتماد التصويت 🗳️",
       leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"لوحة المتصدرين",leaderSub:"النتائج النهائية للتصويت محفوظة هنا. شكرًا لكل من شارك!",
       guestKicker:"LEAVE A LITTLE SPARK",guestTitle:"جدار رسائل الزوار",guestSub:"كلمة منك قد تلهم مخترعًا صغيرًا!",
-      guestFormTitle:"💌 اترك لنا رسالة",guestFormSub:"شاركنا رأيك أو اكتب كلمة تشجيع للطلاب.",nameLabel:"اسمك (اختياري)",namePlaceholder:"زائر",
+      guestClosedTitle:"💌 شكرًا لكل من شاركنا كلمته",guestClosedSub:"تم إغلاق استقبال الرسائل بعد انتهاء المعرض. نعتز بكل رسالة وصلتنا!",nameLabel:"اسمك (اختياري)",namePlaceholder:"زائر",
       messageLabel:"رسالتك",messagePlaceholder:"مشروعكم كان رائعًا!",sendNote:"إرسال الرسالة ✨",wallTitle:"💬 رسائل ملهمة",
-      wallHint:"تظهر رسالتك على الجدار مباشرة بعد الإرسال.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
+      wallHint:"رسائل زوارنا ومشاركاتهم.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
       grade:"الصف",votes:"صوت",noVotes:"لا توجد أصوات بعد",noNotes:"لا توجد رسائل معتمدة بعد.",
       voteSuccess:"تم تسجيل صوتك بنجاح! شكرًا لمشاركتك 💚",alreadyVoted:"يبدو أنك صوّتت بالفعل من هذا المتصفح.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",
       chooseError:"اختر مشروعًا أولًا.",authError:"تعذر تهيئة جلسة التصويت. تأكد من تفعيل الدخول المجهول في إعدادات Supabase.",
@@ -406,7 +397,6 @@
   $("langBtn").addEventListener("click",()=>setLang(lang==="ar"?"en":"ar"));
   $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
   document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
-  $("guestForm").addEventListener("submit",sendNote);
   $("year").textContent=new Date().getFullYear();setLang(lang);observeReveals();
   await Promise.all([refreshVotes(),refreshNotes()]);
   setInterval(()=>{refreshVotes();refreshNotes()},15000);
