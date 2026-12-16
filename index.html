@@ -68,7 +68,6 @@
     </a>
     <nav class="navlinks" id="navlinks">
       <a href="#projects" data-i18n="navProjects">المشاريع</a>
-      <a href="#vote" data-i18n="navVote">صوّت</a>
       <a href="#leaderboard" data-i18n="navBoard">المتصدرون</a>
       <a href="#guestbook" data-i18n="navGuest">آراء الزوار</a>
     </nav>
@@ -90,8 +89,7 @@
         <h1 data-i18n-html="heroTitle">عالم من <span>الأفكار</span><br>والمرح!</h1>
         <p data-i18n="heroText">هنا تتحول الأفكار إلى اختراعات، والروبوتات إلى ألعاب مذهلة. استكشف مشاريعنا، جرّب، وصوّت لمشروعك المفضل!</p>
         <a href="#projects"><button class="primary" data-i18n="explore">يلا نستكشف! 🚀</button></a>
-        <a href="#vote"><button class="secondary" data-i18n="voteNow">صوّت لمشروعك</button></a>
-      </div>
+        </div>
       <div class="hero-art">
         <span class="spark s1" data-pop>✦</span><span class="spark s2" data-pop>⭐</span><span class="spark s3" data-pop>✨</span>
         <button class="wheel-btn" id="wheelBtn" type="button" aria-label="Spin the wheel">
@@ -116,15 +114,16 @@
     </div>
   </section>
 
-  <section class="vote-section" id="vote">
+  <section class="vote-section" id="voting-closed">
     <div class="wrap">
-      <div class="section-head reveal"><span class="kicker" data-i18n="voteKicker">YOUR VOICE MATTERS</span><h2 data-i18n="voteTitle">من يستحق لقب نجم الملاهي؟</h2><p data-i18n="voteSub">اختر مشروعك المفضل — صوت واحد لكل زائر على هذا المتصفح/الجهاز.</p></div>
-      <div class="vote-panel reveal">
-        <h3 data-i18n="votePanelTitle">🎟️ بطاقة التصويت</h3><p data-i18n="votePanelSub">اختر المشروع الذي أعجبك أكثر ثم أرسل صوتك.</p>
-        <div class="pick-grid" id="pickGrid"></div>
-        <select class="vote-select" id="voteSelect"><option value="" data-i18n="chooseProject">اختر مشروعًا...</option></select>
-        <div class="vote-actions"><span class="hint" data-i18n="voteHint">سيتم حفظ التصويت في قاعدة البيانات. لا يمكن تغيير الاختيار بعد الإرسال.</span><button class="primary" id="castVote" type="button" data-i18n="castVote">اعتماد التصويت 🗳️</button></div>
-        <div class="vote-message" id="voteMessage" aria-live="polite"></div>
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="voteClosedKicker">THE EXHIBITION IS COMPLETE</span>
+        <h2 data-i18n="voteClosedTitle">انتهى التصويت 🎟️</h2>
+        <p data-i18n="voteClosedSub">شكرًا لكل زوارنا ومشاركي STEAM PARK. النتائج النهائية محفوظة أدناه.</p>
+      </div>
+      <div class="vote-panel reveal" style="text-align:center">
+        <h3 data-i18n="voteClosedPanelTitle">🏁 أُغلق التصويت</h3>
+        <p data-i18n="voteClosedPanelSub">انتهت فترة التصويت، ولا يمكن إضافة أصوات جديدة. يمكنك الاطلاع على النتائج النهائية في لوحة المتصدرين.</p>
       </div>
     </div>
   </section>
@@ -212,11 +211,11 @@
 
   const T = {
     ar:{
-      navProjects:"المشاريع",navVote:"صوّت",navBoard:"المتصدرون",navGuest:"آراء الزوار",
+      navProjects:"المشاريع",navBoard:"المتصدرون",navGuest:"آراء الزوار",
       eyebrow:"✨ مهرجان الابتكار والإبداع",heroTitle:'عالم من <span>الأفكار</span><br>والمرح!',heroText:"هنا تتحول الأفكار إلى اختراعات، والروبوتات إلى ألعاب مذهلة. استكشف مشاريعنا، جرّب، وصوّت لمشروعك المفضل!",
       explore:"يلا نستكشف! 🚀",voteNow:"صوّت لمشروعك",statProjects:"مشاريع مبتكرة",statVotes:"أصوات الزوار",statNotes:"رسائل الزوار",wheelHint:"اضغط على العجلة! 🎡",
-      projectsKicker:"DISCOVER THE PARK",projectsTitle:"اكتشف مشاريعنا",projectsSub:"كل مشروع فكرة، وكل فكرة بداية لاختراع جديد.",filterAll:"الكل",
-      voteKicker:"YOUR VOICE MATTERS",voteTitle:"من يستحق لقب نجم الملاهي؟",voteSub:"اختر مشروعك المفضل — صوت واحد لكل زائر على هذا المتصفح/الجهاز.",
+      projectsKicker:"DISCOVER THE PARK",projectsTitle:"اكتشف مشاريعنا",projectsSub:"كل مشروع فكرة، وكل فكرة بداية لاختراع جديد.",filterAll:"الكل",exhibitionProject:"مشروع المعرض",
+      voteClosedKicker:"THE EXHIBITION IS COMPLETE",voteClosedTitle:"انتهى التصويت 🎟️",voteClosedSub:"شكرًا لكل زوارنا ومشاركي STEAM PARK. النتائج النهائية محفوظة أدناه.",voteClosedPanelTitle:"🏁 أُغلق التصويت",voteClosedPanelSub:"انتهت فترة التصويت، ولا يمكن إضافة أصوات جديدة. يمكنك الاطلاع على النتائج النهائية في لوحة المتصدرين.",
       votePanelTitle:"🎟️ بطاقة التصويت",votePanelSub:"اختر المشروع الذي أعجبك أكثر ثم أرسل صوتك.",chooseProject:"اختر مشروعًا...",
       voteHint:"سيتم حفظ التصويت في قاعدة البيانات. لا يمكن تغيير الاختيار بعد الإرسال.",castVote:"اعتماد التصويت 🗳️",
       leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"لوحة المتصدرين",leaderSub:"الترتيب يتحدث تلقائيًا مع وصول الأصوات.",
@@ -224,18 +223,18 @@
       guestFormTitle:"💌 اترك لنا رسالة",guestFormSub:"شاركنا رأيك أو اكتب كلمة تشجيع للطلاب.",nameLabel:"اسمك (اختياري)",namePlaceholder:"زائر",
       messageLabel:"رسالتك",messagePlaceholder:"مشروعكم كان رائعًا!",sendNote:"إرسال الرسالة ✨",wallTitle:"💬 رسائل ملهمة",
       wallHint:"تظهر رسالتك مباشرة بعد الإرسال.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
-      grade:"الصف",vote:"صوّت لهذا المشروع",votes:"صوت",noVotes:"لا توجد أصوات بعد",noNotes:"لا توجد رسائل معتمدة بعد.",
+      grade:"الصف",votes:"صوت",noVotes:"لا توجد أصوات بعد",noNotes:"لا توجد رسائل معتمدة بعد.",
       voteSuccess:"تم تسجيل صوتك بنجاح! شكرًا لمشاركتك 💚",alreadyVoted:"يبدو أنك صوّتت بالفعل من هذا المتصفح.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",
       chooseError:"اختر مشروعًا أولًا.",authError:"تعذر تهيئة جلسة التصويت. تأكد من تفعيل الدخول المجهول في إعدادات Supabase.",
       noteSuccess:"وصلتنا رسالتك وظهرت على الجدار مباشرة! 💌",noteError:"تعذر إرسال الرسالة. حاول مرة أخرى.",loadingError:"تعذر تحميل البيانات حاليًا.",
       rank:"المركز",liked:"أُضيف إلى مفضلتك 💛",popped:"✨"
     },
     en:{
-      navProjects:"Projects",navVote:"Vote",navBoard:"Leaderboard",navGuest:"Guestbook",
+      navProjects:"Projects",navBoard:"Leaderboard",navGuest:"Guestbook",
       eyebrow:"✨ INNOVATION & CREATIVITY FESTIVAL",heroTitle:'A WORLD OF <span>IDEAS</span><br>& FUN!',heroText:"Where ideas turn into inventions and robots become amazing rides. Explore our projects, have fun, and vote for your favourite!",
       explore:"LET'S EXPLORE! 🚀",voteNow:"Vote for a project",statProjects:"Creative projects",statVotes:"Visitor votes",statNotes:"Guest messages",wheelHint:"Tap the wheel! 🎡",
-      projectsKicker:"DISCOVER THE PARK",projectsTitle:"Explore the projects",projectsSub:"Every project starts with an idea. Every idea can become an invention.",filterAll:"All",
-      voteKicker:"YOUR VOICE MATTERS",voteTitle:"Who deserves the Park Star title?",voteSub:"Choose your favourite project — one vote per visitor on this browser/device.",
+      projectsKicker:"DISCOVER THE PARK",projectsTitle:"Explore the projects",projectsSub:"Every project starts with an idea. Every idea can become an invention.",filterAll:"All",exhibitionProject:"Exhibition project",
+      voteClosedKicker:"THE EXHIBITION IS COMPLETE",voteClosedTitle:"Voting has ended 🎟️",voteClosedSub:"Thank you to everyone who visited and took part in STEAM PARK. The final results are preserved below.",voteClosedPanelTitle:"🏁 Voting is closed",voteClosedPanelSub:"The voting period has ended and no new votes can be submitted. Explore the final results on the leaderboard.",
       votePanelTitle:"🎟️ Your voting ticket",votePanelSub:"Pick the project you enjoyed most and cast your vote.",chooseProject:"Choose a project...",
       voteHint:"Your vote is saved to the database. You cannot change it after submission.",castVote:"CAST MY VOTE 🗳️",
       leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"Park leaderboard",leaderSub:"Rankings refresh automatically as votes come in.",
@@ -243,7 +242,7 @@
       guestFormTitle:"💌 Leave us a message",guestFormSub:"Share your thoughts or leave an encouraging note for the students.",nameLabel:"Your name (optional)",namePlaceholder:"Guest",
       messageLabel:"Your message",messagePlaceholder:"Your project was amazing!",sendNote:"SEND MESSAGE ✨",wallTitle:"💬 Inspiring messages",
       wallHint:"Your message appears as soon as you submit it.",loading:"Loading...",footerTag:"Where science meets imagination and fun.",footerMade:"Made with passion and creativity",
-      grade:"Grade",vote:"Vote for this project",votes:"votes",noVotes:"No votes yet",noNotes:"No approved messages yet.",
+      grade:"Grade",votes:"votes",noVotes:"No votes yet",noNotes:"No approved messages yet.",
       voteSuccess:"Your vote has been recorded. Thanks for joining us! 💚",alreadyVoted:"It looks like you have already voted from this browser.",
       voteError:"We couldn't record your vote. Please try again.",chooseError:"Please choose a project first.",
       authError:"We couldn't start a voting session. Please enable anonymous sign-ins in Supabase settings.",
@@ -325,7 +324,7 @@
         <div class="project-body">
           <div class="project-title"><div><h3>${p.title||p.en}</h3><div class="ar-title">${p.ar}</div></div><span class="slot">${p.slot}</span></div>
           ${p.note?`<p class="project-note">${p.note}</p>`:""}
-          <div class="project-foot"><span>${tr("grade")} ${p.grade}</span><button class="vote-mini" data-vote="${p.id}">${tr("vote")} ↗</button></div>
+          <div class="project-foot"><span>${tr("grade")} ${p.grade}</span><span>${tr("exhibitionProject")}</span></div>
         </div>
       </article>`).join("");
     document.querySelectorAll("[data-vote]").forEach(btn=>btn.addEventListener("click",()=>{selectProject(btn.dataset.vote);$("vote").scrollIntoView({behavior:"smooth"});}));
@@ -343,20 +342,6 @@
     }
     observeReveals();
   }
-
-  /* ---------- vote picker ---------- */
-  function selectProject(id){
-    $("voteSelect").value=id;
-    document.querySelectorAll(".pick").forEach(b=>b.classList.toggle("on",b.dataset.pick===id));
-  }
-  function renderVoteOptions(){
-    const selected=$("voteSelect").value;
-    $("voteSelect").innerHTML=`<option value="">${tr("chooseProject")}</option>`+PROJECTS.map(p=>`<option value="${p.id}">${projectName(p)} — ${p.en}</option>`).join("");
-    $("pickGrid").innerHTML=PROJECTS.map(p=>`<button type="button" class="pick" data-pick="${p.id}"><span class="e">${p.emoji}</span><span>${projectName(p)}</span></button>`).join("");
-    $("pickGrid").querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>selectProject(b.dataset.pick)));
-    selectProject(selected);
-  }
-  $("voteSelect").addEventListener("change",e=>selectProject(e.target.value));
 
   /* ---------- leaderboard ---------- */
   function renderLeaderboard(rows){
@@ -383,22 +368,6 @@
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
   /* ---------- actions ---------- */
-  async function castVote(){
-    const projectId=$("voteSelect").value;const msg=$("voteMessage");
-    if(!projectId){msg.textContent=tr("chooseError");return}
-    $("castVote").classList.add("loading");msg.textContent="";
-    try{
-      let {data:{session}}=await supabase.auth.getSession();
-      if(!session){const {data,error}=await supabase.auth.signInAnonymously();if(error)throw error;session=data.session}
-      if(!session?.user?.id)throw new Error("No anonymous session");
-      const {error}=await supabase.from("votes").insert({project_id:projectId,visitor_id:session.user.id});
-      if(error){
-        if(error.code==="23505"){msg.textContent=tr("alreadyVoted");}
-        else {console.error(error);msg.textContent=tr("voteError");}
-      } else {msg.textContent=tr("voteSuccess");selectProject("");confetti();await refreshVotes();}
-    }catch(e){console.error(e);msg.textContent=tr("authError")}
-    finally{$("castVote").classList.remove("loading")}
-  }
   async function sendNote(e){
     e.preventDefault();const status=$("guestMessageStatus"),name=$("guestName").value.trim(),message=$("guestMessage").value.trim();
     if(message.length<2)return;
@@ -438,7 +407,7 @@
   $("langBtn").addEventListener("click",()=>setLang(lang==="ar"?"en":"ar"));
   $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
   document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
-  $("castVote").addEventListener("click",castVote);$("guestForm").addEventListener("submit",sendNote);
+  $("guestForm").addEventListener("submit",sendNote);
   $("year").textContent=new Date().getFullYear();setLang(lang);observeReveals();
   await Promise.all([refreshVotes(),refreshNotes()]);
   setInterval(()=>{refreshVotes();refreshNotes()},15000);
