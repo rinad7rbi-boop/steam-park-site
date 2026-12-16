@@ -218,11 +218,11 @@
       voteClosedKicker:"THE EXHIBITION IS COMPLETE",voteClosedTitle:"انتهى التصويت 🎟️",voteClosedSub:"شكرًا لكل زوارنا ومشاركي STEAM PARK. النتائج النهائية محفوظة أدناه.",voteClosedPanelTitle:"🏁 أُغلق التصويت",voteClosedPanelSub:"انتهت فترة التصويت، ولا يمكن إضافة أصوات جديدة. يمكنك الاطلاع على النتائج النهائية في لوحة المتصدرين.",
       votePanelTitle:"🎟️ بطاقة التصويت",votePanelSub:"اختر المشروع الذي أعجبك أكثر ثم أرسل صوتك.",chooseProject:"اختر مشروعًا...",
       voteHint:"سيتم حفظ التصويت في قاعدة البيانات. لا يمكن تغيير الاختيار بعد الإرسال.",castVote:"اعتماد التصويت 🗳️",
-      leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"لوحة المتصدرين",leaderSub:"الترتيب يتحدث تلقائيًا مع وصول الأصوات.",
+      leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"لوحة المتصدرين",leaderSub:"النتائج النهائية للتصويت محفوظة هنا. شكرًا لكل من شارك!",
       guestKicker:"LEAVE A LITTLE SPARK",guestTitle:"جدار رسائل الزوار",guestSub:"كلمة منك قد تلهم مخترعًا صغيرًا!",
       guestFormTitle:"💌 اترك لنا رسالة",guestFormSub:"شاركنا رأيك أو اكتب كلمة تشجيع للطلاب.",nameLabel:"اسمك (اختياري)",namePlaceholder:"زائر",
       messageLabel:"رسالتك",messagePlaceholder:"مشروعكم كان رائعًا!",sendNote:"إرسال الرسالة ✨",wallTitle:"💬 رسائل ملهمة",
-      wallHint:"تظهر رسالتك مباشرة بعد الإرسال.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
+      wallHint:"تظهر رسالتك على الجدار مباشرة بعد الإرسال.",loading:"جاري التحميل...",footerTag:"حيث تلتقي العلوم بالخيال والمرح.",footerMade:"صُنع بشغف وإبداع",
       grade:"الصف",votes:"صوت",noVotes:"لا توجد أصوات بعد",noNotes:"لا توجد رسائل معتمدة بعد.",
       voteSuccess:"تم تسجيل صوتك بنجاح! شكرًا لمشاركتك 💚",alreadyVoted:"يبدو أنك صوّتت بالفعل من هذا المتصفح.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",
       chooseError:"اختر مشروعًا أولًا.",authError:"تعذر تهيئة جلسة التصويت. تأكد من تفعيل الدخول المجهول في إعدادات Supabase.",
@@ -237,7 +237,7 @@
       voteClosedKicker:"THE EXHIBITION IS COMPLETE",voteClosedTitle:"Voting has ended 🎟️",voteClosedSub:"Thank you to everyone who visited and took part in STEAM PARK. The final results are preserved below.",voteClosedPanelTitle:"🏁 Voting is closed",voteClosedPanelSub:"The voting period has ended and no new votes can be submitted. Explore the final results on the leaderboard.",
       votePanelTitle:"🎟️ Your voting ticket",votePanelSub:"Pick the project you enjoyed most and cast your vote.",chooseProject:"Choose a project...",
       voteHint:"Your vote is saved to the database. You cannot change it after submission.",castVote:"CAST MY VOTE 🗳️",
-      leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"Park leaderboard",leaderSub:"Rankings refresh automatically as votes come in.",
+      leaderKicker:"THE CROWD HAS SPOKEN",leaderTitle:"Park leaderboard",leaderSub:"The final voting results are preserved here. Thank you to everyone who took part!",
       guestKicker:"LEAVE A LITTLE SPARK",guestTitle:"Visitor message wall",guestSub:"Your words might inspire a young inventor!",
       guestFormTitle:"💌 Leave us a message",guestFormSub:"Share your thoughts or leave an encouraging note for the students.",nameLabel:"Your name (optional)",namePlaceholder:"Guest",
       messageLabel:"Your message",messagePlaceholder:"Your project was amazing!",sendNote:"SEND MESSAGE ✨",wallTitle:"💬 Inspiring messages",
@@ -298,7 +298,7 @@
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = tr(el.dataset.i18n));
     document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = tr(el.dataset.i18nHtml));
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.placeholder = tr(el.dataset.i18nPlaceholder));
-    renderFilters(); renderProjects(); renderVoteOptions(); renderLeaderboard(cachedVotes);
+    renderFilters(); renderProjects(); renderLeaderboard(cachedVotes);
     $("year").textContent = new Date().getFullYear();
   }
   function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
@@ -327,7 +327,6 @@
           <div class="project-foot"><span>${tr("grade")} ${p.grade}</span><span>${tr("exhibitionProject")}</span></div>
         </div>
       </article>`).join("");
-    document.querySelectorAll("[data-vote]").forEach(btn=>btn.addEventListener("click",()=>{selectProject(btn.dataset.vote);$("vote").scrollIntoView({behavior:"smooth"});}));
     document.querySelectorAll("[data-fav]").forEach(btn=>btn.addEventListener("click",e=>{
       const id=btn.dataset.fav;
       if(favs.has(id)){favs.delete(id);btn.textContent="🤍";btn.classList.remove("on")}
