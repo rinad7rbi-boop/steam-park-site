@@ -182,6 +182,17 @@
     {id:"station10",en:"Memory Game",ar:"لعبة الذاكرة",grade:6,model:"arduino",slot:"R3",color:"#1F9E96",emoji:"🧠",poster:"posters/memory.png"}
   ];
 
+  const GATE = {
+    id:'gate',
+    en:'Smart Ticket Gate',
+    ar:'بوابة الدخول الذكية',
+    grade:2,
+    poster:'posters/ticket.png'
+  };
+
+  // Add the gate as a normal project while keeping its own unique voting ID.
+  PROJECTS.push({...GATE, model:'gate', slot:'ENTRANCE', color:'#1F9E96', emoji:'🎟️'});
+
   const T = {
     ar:{
       navProjects:"المشاريع",navVote:"صوّت",navBoard:"المتصدرون",navGuest:"آراء الزوار",
