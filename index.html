@@ -69,7 +69,6 @@
     <nav class="navlinks" id="navlinks">
       <a href="#projects" data-i18n="navProjects">المشاريع</a>
       <a href="#leaderboard" data-i18n="navBoard">المتصدرون</a>
-      <a href="#guestbook" data-i18n="navGuest">آراء الزوار</a>
     </nav>
     <div class="nav-actions">
       <button class="lang" id="langBtn" type="button">EN</button>
@@ -135,18 +134,7 @@
     </div>
   </section>
 
-  <section class="guest-section" id="guestbook">
-    <div class="wrap">
-      <div class="section-head reveal"><span class="kicker" data-i18n="guestKicker">LEAVE A LITTLE SPARK</span><h2 data-i18n="guestTitle">جدار رسائل الزوار</h2><p data-i18n="guestSub">كلمة منك قد تلهم مخترعًا صغيرًا!</p></div>
-      <div class="guest-grid">
-        <div class="guest-form reveal" style="text-align:center">
-          <h3 data-i18n="guestClosedTitle">💌 شكرًا لكل من شاركنا كلمته</h3>
-          <p data-i18n="guestClosedSub">تم إغلاق استقبال الرسائل بعد انتهاء المعرض. نعتز بكل رسالة وصلتنا!</p>
-        </div>
-        <div class="guest-wall reveal" style="--d:.1s"><h3 data-i18n="wallTitle">💬 رسائل ملهمة</h3><p class="hint" data-i18n="wallHint">رسائل زوارنا ومشاركاتهم.</p><div class="note-list" id="noteList"><div class="empty" data-i18n="loading">جاري تحميل الرسائل...</div></div></div>
-      </div>
-    </div>
-  </section>
+
 </main>
 
 <footer><div class="wrap footer-inner"><div class="footer-left"><img class="footer-logo" src="posters/automind.png" alt="Auto Mind" onerror="this.style.display='none'"><div><div class="footer-brand">🎡 STEAM PARK</div><small data-i18n="footerTag">حيث تلتقي العلوم بالخيال والمرح.</small></div></div><small>© <span id="year"></span> STEAM PARK · <span data-i18n="footerMade">صُنع بشغف وإبداع</span></small></div></footer>
@@ -349,24 +337,7 @@
     if(error){console.error(error);$("leaderList").innerHTML=`<div class="empty">${tr("loadingError")}</div>`;return}
     renderLeaderboard(data||[]);
   }
-  async function refreshNotes(){
-    const {data,error}=await supabase.from("guest_notes").select("id,display_name,message,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);
-    if(error){console.error(error);$("noteList").innerHTML=`<div class="empty">${tr("loadingError")}</div>`;return}
-    animateNumber($("noteCount"),(data||[]).length);
-    $("noteList").innerHTML=data?.length?data.map(n=>`<article class="note"><strong>${escapeHtml(n.display_name|| (lang==="ar"?"زائر":"Guest"))}</strong><p>${escapeHtml(n.message)}</p></article>`).join(""):`<div class="empty">${tr("noNotes")}</div>`;
-  }
-  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
   /* ---------- actions ---------- */
-  async function sendNote(e){
-    e.preventDefault();const status=$("guestMessageStatus"),name=$("guestName").value.trim(),message=$("guestMessage").value.trim();
-    if(message.length<2)return;
-    const btn=$("guestForm").querySelector(".submit-note");btn.classList.add("loading");status.textContent="";
-    const {error}=await supabase.from("guest_notes").insert({display_name:name|| (lang==="ar"?"زائر":"Guest"),message,approved:true});
-    if(error){console.error(error);status.textContent=tr("noteError")}else{$("guestForm").reset();$("charCount").textContent="0";status.textContent=tr("noteSuccess");confetti(innerWidth/2,innerHeight*.6,60)}
-    btn.classList.remove("loading");
-  }
-
   /* ---------- fun extras ---------- */
   const wheelBtn=$("wheelBtn"),heroEl=$("home");let fastTimer;
   function balloon(){
@@ -380,8 +351,6 @@
     if(!reduceMotion)for(let i=0;i<6;i++)setTimeout(balloon,i*180);
   });
   document.querySelectorAll("[data-pop]").forEach(s=>s.addEventListener("click",()=>{const r=s.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,26)}));
-  $("emojiRow").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const t=$("guestMessage");if(t.value.length<399){t.value+=b.dataset.emoji;t.dispatchEvent(new Event("input"));t.focus()}}));
-  $("guestMessage").addEventListener("input",e=>$("charCount").textContent=e.target.value.length);
 
   /* scroll progress, back-to-top, active nav */
   const links=[...document.querySelectorAll("#navlinks a")],targets=links.map(a=>document.querySelector(a.getAttribute("href")));
@@ -398,9 +367,9 @@
   $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
   document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
   $("year").textContent=new Date().getFullYear();setLang(lang);observeReveals();
-  await Promise.all([refreshVotes(),refreshNotes()]);
-  setInterval(()=>{refreshVotes();refreshNotes()},15000);
-  supabase.channel("steam-park-live").on("postgres_changes",{event:"*",schema:"public",table:"vote_totals"},refreshVotes).on("postgres_changes",{event:"*",schema:"public",table:"guest_notes"},refreshNotes).subscribe();
+  await refreshVotes();
+  setInterval(refreshVotes,15000);
+  supabase.channel("steam-park-live").on("postgres_changes",{event:"*",schema:"public",table:"vote_totals"},refreshVotes).subscribe();
 </script>
 </body>
 </html>
