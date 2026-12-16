@@ -37,6 +37,7 @@
     .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}.project{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #163b2f0a;transition:box-shadow .22s,transform .15s;display:flex;flex-direction:column;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d;position:relative}.project.reveal{transition:opacity .6s ease,transform .15s,box-shadow .22s}.project:hover{box-shadow:var(--shadow)}.project:after{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff66,transparent 45%);opacity:0;transition:.2s;pointer-events:none}.project:hover:after{opacity:1}
     .project-top{height:auto;aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;background:#fff!important}.project-poster{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#fff;transition:transform .4s}.project:hover .project-poster{transform:scale(1.05)}.project-emoji{font-size:64px;z-index:1;filter:drop-shadow(0 8px 5px #0002)}.grade{position:absolute;top:13px;inset-inline-start:13px;background:#fffdf0e8;color:#36594f;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;z-index:2}
     .like{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#fffdf0ee;font-size:18px;display:grid;place-items:center;box-shadow:0 3px 8px #0002;transition:.2s}.like:hover{transform:scale(1.15)}.like.on{animation:pop .4s}@keyframes pop{40%{transform:scale(1.5)}}
+    .project-note{margin:8px 0 2px;color:#718078;font-size:12px;line-height:1.55}
     .project-body{padding:18px;display:flex;flex-direction:column;flex:1}.project-title{display:flex;justify-content:space-between;align-items:start;gap:8px}.project h3{margin:0;color:var(--forest);font:800 21px "Baloo 2",sans-serif}.project .ar-title{font-size:15px;color:#58746b;font-weight:700;margin-top:2px}.slot{font:700 11px "Baloo 2",sans-serif;background:#f1f5ed;color:#638076;padding:5px 9px;border-radius:8px;white-space:nowrap}.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:13px;border-top:1px solid #f0f0e9;color:#7a8d83;font-size:12px}.vote-mini{border:0;border-radius:10px;background:var(--forest);color:white;padding:9px 13px;font-size:12px;font-weight:800;transition:.2s}.vote-mini:hover{background:var(--coral);transform:scale(1.05)}
     /* vote */
     .vote-section{background:#eaf5ed}.vote-panel{max-width:760px;margin:auto;background:white;border-radius:25px;padding:28px;box-shadow:var(--shadow);border:1px solid #dcebe0;position:relative}.vote-panel:before,.vote-panel:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#eaf5ed;transform:translateY(-50%)}.vote-panel:before{inset-inline-start:-13px}.vote-panel:after{inset-inline-end:-13px}.vote-panel h3{font:800 25px "Baloo 2",sans-serif;color:var(--forest);margin:0 0 7px}.vote-panel>p{color:var(--muted);margin:0 0 18px}
@@ -193,6 +194,23 @@
   // Add the gate as a normal project while keeping its own unique voting ID.
   PROJECTS.push({...GATE, model:'gate', slot:'ENTRANCE', color:'#1F9E96', emoji:'🎟️'});
 
+  const SMART_ROBOT = [
+    {
+      id:'sr0',
+      en:'Smart Robot Table',
+      ar:'طاولة الروبوت الذكي',
+      title:'Smart Robot Table',
+      poster:'posters/smart-robot.png',
+      altPoster:'posters/ozobot.png',
+      note:'Interactive line-following and color-code robotics table in the center of the hall.'
+    }
+  ];
+
+  // Add Smart Robot Table as a Grade 4 project with its own voting ID.
+  PROJECTS.push({...SMART_ROBOT[0], grade:4, model:'smart-robot', slot:'CENTER', color:'#1F9E96', emoji:'🤖'});
+
+
+
   const T = {
     ar:{
       navProjects:"المشاريع",navVote:"صوّت",navBoard:"المتصدرون",navGuest:"آراء الزوار",
@@ -299,13 +317,15 @@
       <article class="project reveal" style="--d:${(i%3)*.08}s">
         <div class="project-top" style="background:${p.color}">
           <img class="project-poster" src="${p.poster}" alt="${projectName(p)}" loading="lazy" decoding="async"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+               onerror="if(this.dataset.altPoster && !this.dataset.fallback){this.dataset.fallback='1';this.src=this.dataset.altPoster}else{this.style.display='none';this.nextElementSibling.style.display='grid'}"
+               data-alt-poster="${p.altPoster||''}">
           <span class="project-emoji" style="display:none">${p.emoji}</span>
           <span class="grade">${tr("grade")} ${p.grade}</span>
           <button class="like ${favs.has(p.id)?"on":""}" data-fav="${p.id}" type="button" aria-label="Favourite">${favs.has(p.id)?"💛":"🤍"}</button>
         </div>
         <div class="project-body">
-          <div class="project-title"><div><h3>${p.en}</h3><div class="ar-title">${p.ar}</div></div><span class="slot">${p.slot}</span></div>
+          <div class="project-title"><div><h3>${p.title||p.en}</h3><div class="ar-title">${p.ar}</div></div><span class="slot">${p.slot}</span></div>
+          ${p.note?`<p class="project-note">${p.note}</p>`:""}
           <div class="project-foot"><span>${tr("grade")} ${p.grade}</span><button class="vote-mini" data-vote="${p.id}">${tr("vote")} ↗</button></div>
         </div>
       </article>`).join("");
